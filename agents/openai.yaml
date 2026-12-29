@@ -1,0 +1,4 @@
+interface:
+  display_name: "Artikel SEO, GEO, dan AEO"
+  short_description: "Riset, tulis, dan sunting artikel Indonesia atau Inggris"
+  default_prompt: "Gunakan $artikel-seo-geo-aeo untuk menulis artikel bahasa Indonesia tentang cara menyusun kalender konten untuk toko kecil."
