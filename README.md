@@ -1,73 +1,71 @@
 # Artikel SEO, GEO dan AEO
 
-Tulis satu artikel dari satu topik. Gunakan bahasa Indonesia secara bawaan atau tentukan bahasa, dialek, pembaca dan tujuan. Panduan ini meliputi riset, penulisan, verifikasi, penyuntingan, dan pemeriksaan akhir.
+Gunakan [SKILL.md](SKILL.md) untuk seluruh pekerjaan editorial. Semua panduan, perintah dan data sumber ada di satu berkas.
 
-## Mulai dengan satu perintah
+[Master Prompt Lengkap](SKILL.md#master-prompt-lengkap) · [Panduan Humanisasi](SKILL.md#panduan-humanisasi) · [35 Perintah Khusus](SKILL.md#35-perintah-khusus) · [Daftar Sumber](SKILL.md#daftar-sumber)
 
-Jika skill sudah tersedia di ChatGPT, coba salah satu perintah ini.
+## Mulai di ChatGPT
 
-```text
-$artikel-seo-geo-aeo Cara membuat kalender konten untuk usaha rumahan.
-```
+Jika skill terpasang, kirim perintah ini untuk melihat menu.
 
 ```text
-$artikel-seo-geo-aeo ARTIKEL SAJA. Cara memilih buku bacaan untuk kelas 3 SD. Tulis 600–800 kata untuk orang tua, hangat dan praktis.
+$artikel-seo-geo-aeo MENU
 ```
+
+Untuk langsung menulis, cukup tambahkan topik. Bahasa bawaan adalah bahasa Indonesia. Sebutkan bahasa dan pasar bila memerlukan versi lain.
 
 ```text
-$artikel-seo-geo-aeo LENGKAP. Tulis panduan membandingkan dua penawaran cetak buku untuk penerbit pemula. Bahasa Indonesia, sertakan tabel contoh.
+$artikel-seo-geo-aeo Cara membandingkan dua penawaran cetak buku
 ```
+
+Jika menggunakan asisten yang memiliki akses GitHub, ganti bagian setelah nama repo sesuai kebutuhan.
 
 ```text
-$artikel-seo-geo-aeo HUMANISASI. Rapikan draf yang saya lampirkan dalam Australian English. Pertahankan heading, angka, sumber dan CTA.
+Baca SKILL.md di GitHub renorenoworks-stack/SEO-GEO-AEO-kerjaan-tenno dan jalankan R4 → I1 → O1 untuk topik kelas menjahit pemula.
 ```
 
-Jika memakai asisten dengan akses GitHub, berikan perintah berikut dan ganti topiknya.
+Tanpa akses ke repo, gunakan salinan `SKILL.md` atau salin bagian [Master Prompt Lengkap](SKILL.md#master-prompt-lengkap) sampai akhir subbagian Permintaan dan tambahkan topik. Perintah dikirim lewat chat. Artikel hanya diterbitkan atas instruksi terpisah.
 
-```text
-Baca SKILL.md dan berkas rujukan yang dibutuhkan dari repo GitHub renorenoworks-stack/SEO-GEO-AEO-kerjaan-tenno lalu jalankan untuk topik cara memilih percetakan buku.
-```
+## Pilih perintah
 
-Jika asisten tidak bisa membuka GitHub, salin [master prompt mandiri](references/master-prompt.md) lalu tambahkan topik. Pengguna cukup memilih satu cara. Menyimpan berkas di GitHub tidak dengan sendirinya menjalankan penulisan atau menerbitkan artikel.
+Tambahkan perintah setelah `$artikel-seo-geo-aeo`. Lihat [menu dan contoh](SKILL.md#cara-memanggil) untuk membedakan permintaan panduan dengan tugas penulisan.
 
-## Pilih hasil
-
-| Panggilan | Yang diterima |
+| Tujuan | Perintah |
 |---|---|
-| Topik saja atau ARTIKEL | Satu naskah, metadata singkat dan rujukan relevan |
-| ARTIKEL SAJA | Isi bersih dengan atribusi yang diperlukan, tanpa laporan |
-| LENGKAP | 31 bagian, termasuk naskah di nomor 21 dan pemeriksaan 20 aspek di nomor 31 |
-| RISET atau BRIEF | Peta keyword, intent, bukti, kompetitor, peluang dan kerangka |
-| AUDIT atau REFRESH | Hasil pemeriksaan atau pembaruan halaman lama sesuai perintah |
-| HUMANISASI, PROOFREAD atau EDIT TERBATAS | Suntingan sesuai batas yang ditentukan dengan fakta dan bagian terkunci tetap terjaga |
-| BILINGUAL | Dua versi lokal untuk satu topik, fakta sama, bahasa dan metadata disesuaikan |
-| KALENDER atau ANTREAN | Rencana mingguan, ID topik, URL pemilik, prioritas, cadangan dan prompt sesuai permintaan |
-| R4 → I1 → C2 → O1 | Dari seed keyword ke intent, nilai tambah dan kerangka |
-| PROMPT 17 atau PROMPT 20 | Audit kelayakan rujukan GEO atau produksi satu artikel dari brief |
+| Membuka panduan | `MASTER PROMPT LENGKAP`, `PANDUAN HUMANISASI`, `35 PERINTAH KHUSUS`, `DAFTAR SUMBER` |
+| Melihat semua pilihan | `MENU` atau `DAFTAR COMMAND`, serta `DAFTAR PROMPT` untuk semua nomor |
+| Menyiapkan artikel | [RISET](SKILL.md#riset-dan-verifikasi), [BRIEF](SKILL.md#format-artikel), [TEMPLATE BRIEF](SKILL.md#brief-satu-artikel) |
+| Memilih hasil | `ARTIKEL`, `ARTIKEL SAJA`, [LENGKAP dengan 31 komponen](SKILL.md#31-komponen-hasil-lengkap), `BILINGUAL`, `FILE` |
+| Menyunting dan memeriksa | `HUMANISASI`, `PROOFREAD`, `EDIT TERBATAS`, `AUDIT`, `REFRESH` |
+| Mengatur produksi | [KALENDER, ANTREAN dan JALANKAN ID](SKILL.md#strategi-dan-kalender) |
+| Menjalankan satu atau beberapa tahap | [R1–R5](SKILL.md#riset), [I1–I3, C1–C3, O1–O3](SKILL.md#intent-kompetitor-dan-kerangka), [W1–W5, E1–E5](SKILL.md#penulisan-dan-penyuntingan), [S1–S3, F1–F3](SKILL.md#seo-dan-pemeriksaan-akhir), [CL1–CL5](SKILL.md#pekerjaan-klien-terkait-konten) |
+| Mengerjakan buku, riset panjang atau artikel turunan | [PROMPT 0–32](SKILL.md#buku-dan-artikel-turunan), misalnya `PROMPT 17` untuk audit GEO atau `PROMPT 20` untuk menulis artikel |
 
-## Isi panduan
+## Contoh siap salin
 
-| Berkas | Kegunaan |
-|---|---|
-| [SKILL.md](SKILL.md) | Titik masuk dan cara memilih alur |
-| [Master prompt](references/master-prompt.md) | 14 tahap kerja, rubrik 20 kriteria, urutan 31 hasil |
-| [Riset dan sumber](references/riset.md) | Hasil pencarian, kompetitor, keyword, bukti, risiko duplikasi dan keputusan halaman |
-| [Redaksi](references/redaksi.md) | Bahasa Indonesia dan Inggris Australia, contoh, aturan edit terbatas |
-| [Jenis halaman dan format](references/format.md) | Panduan, perbandingan, layanan, organisasi, situs bilingual dan format serah terima |
-| [Strategi](references/strategi.md) | Arsitektur topik, prioritas, kalender, antrean, audit situs dan backlink |
-| [Publikasi dan evaluasi](references/publikasi.md) | SEO halaman, tautan, gambar, schema, canonical, hreflang dan evaluasi 30/60/90 hari |
-| [35 perintah](references/perintah.md) | Riset hingga pemeriksaan akhir serta pekerjaan klien terkait artikel |
-| [Alur buku dan artikel](references/buku.md) | Adaptasi fungsi 0–32 untuk riset panjang, penulisan bab, artikel turunan dan penelaahan |
-| [Brief opsional](assets/brief.md) | Isian untuk pengarahan lebih spesifik, penyerahan atau revisi |
-| [Daftar sumber](assets/sumber.csv) | Tempat untuk menambahkan rujukan publik per proyek |
+```text
+$artikel-seo-geo-aeo ARTIKEL SAJA. Cara memilih buku bacaan untuk kelas 3 SD. Tulis 600–800 kata untuk orang tua.
+```
 
-## Sumber dan batas pemeriksaan
+```text
+$artikel-seo-geo-aeo LENGKAP. Tulis panduan membandingkan dua penawaran cetak buku untuk penerbit pemula. Sertakan tabel contoh.
+```
 
-Kirim rujukan bersama perintah atau gunakan daftar proyek. Daftar awal hanya memuat nama kolom. Gunakan satu baris per rujukan dan status `aktif`, `tinjau` atau `arsip`. Jika daftar kosong, asisten tetap bisa menggunakan sumber yang diizinkan. Jika ingin membatasi bahan, tulis “gunakan hanya lampiran ini, tanpa pencarian web”.
+```text
+$artikel-seo-geo-aeo HUMANISASI. Rapikan draf terlampir dalam Australian English. Pertahankan heading, angka, sumber dan CTA.
+```
 
-Repo ini publik. Hindari data klien rahasia, dokumen internal, akses privat, data pribadi, token atau URL bertanda tangan. Simpan bahan sensitif di ruang privat yang sesuai. Tautan praktik editorial pada panduan publikasi terpisah dari daftar sumber klien.
+```text
+$artikel-seo-geo-aeo R4 → I1 → C2 → O1. Bahas kelas menjahit untuk pemula. Tampilkan kerangka akhirnya saja.
+```
 
-Saat sumber terbatas, hasil pencarian, posisi, volume, KD, tautan dan penilaian yang belum didukung bukti ditandai. Asisten dapat menyarankan menggabungkan, memperbarui, atau menunda halaman untuk mencegah duplikasi. Target 8/10 per aspek adalah standar penyuntingan internal. Visibilitas, sitasi AI dan konversi tidak dijamin.
+## Mengelola sumber
+
+Kirim rujukan bersama permintaan atau masukkan URL publik ke [blok CSV dalam SKILL.md](SKILL.md#sumber-proyek). Gunakan satu baris per sumber dan cakupan, dengan status `aktif`, `tinjau` atau `arsip`. Pisahkan [rujukan editorial](SKILL.md#rujukan-editorial) dari data proyek. Jika daftar proyek kosong, riset masih bisa dilakukan sesuai izin. Untuk membatasi bahan, tulis “gunakan hanya lampiran ini, tanpa pencarian web”.
+
+Repo ini publik. Simpan bahan privat, data pribadi, token dan URL bertanda tangan di ruang privat. Hindari mengunggahnya ke repo ini.
+
+Untuk [pemeriksaan sebelum dan sesudah tayang](SKILL.md#publikasi-dan-evaluasi), tandai data yang belum bisa diverifikasi. Target 8/10 per aspek adalah standar penyuntingan internal. Visibilitas, sitasi AI dan konversi tidak dijamin.
 
 ## Pemeriksaan opsional untuk pengguna teknis
 

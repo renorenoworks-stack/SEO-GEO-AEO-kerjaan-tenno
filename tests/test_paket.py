@@ -18,33 +18,58 @@ def read(name):
     return (ROOT / name).read_text(encoding="utf-8")
 
 
+def section(heading):
+    """Baca satu bagian utama sampai H2 berikutnya."""
+    text = read("SKILL.md")
+    start = "\n## " + heading + "\n"
+    if text.count(start) != 1:
+        raise AssertionError(f"Perlu satu bagian {heading!r}")
+    return text.split(start, 1)[1].split("\n## ", 1)[0]
+
+
+def heading_ids(markdown):
+    """ID heading unik untuk tautan internal yang digunakan dalam panduan."""
+    headings = re.findall(r"^#{1,6} (.+)$", markdown, re.M)
+    return [re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings]
+
+
 class Paket(unittest.TestCase):
     def test_master(self):
-        text = read("references/master-prompt.md")
-        for pattern, first, last in [
-            (r"^### (\d+)\. ", 1, 14),
-            (r"^\| (\d+) \|", 1, 20),
-            (r"^(\d+)\. ", 1, 31),
+        text = section("Master Prompt Lengkap")
+        for pattern, n in [
+            (r"^#### (\d+)\. ", 14),
+            (r"^\| (\d+) \|", 20),
+            (r"^(\d+)\. ", 31),
         ]:
             nums = list(map(int, re.findall(pattern, text, re.M)))
-            self.assertEqual(nums, list(range(first, last + 1)))
-        for phrase in ("35–70", "8/10", "Merge", "Refresh", "Hold", "Standalone"):
+            self.assertEqual(nums, list(range(1, n + 1)))
+        for phrase in ("35–70", "8/10", "Merge", "Refresh", "Hold", "Standalone",
+                       "21. Naskah final", "31. Hasil 20 kriteria", "### Permintaan"):
+            self.assertIn(phrase, text)
+
+    def test_humanisasi(self):
+        text = section("Panduan Humanisasi")
+        for phrase in ("Bahasa Indonesia", "Contoh penyuntingan Indonesia",
+                       "English dan lokalisasi", "Empat pembacaan akhir",
+                       "Humanisasi", "Proofread", "Edit terbatas", "Audit", "Refresh"):
             self.assertIn(phrase, text)
 
     def test_kode_prompt(self):
-        text = read("references/perintah.md")
         groups = {"R": 5, "I": 3, "C": 3, "O": 3, "W": 5, "E": 5,
                   "S": 3, "F": 3, "CL": 5}
         codes = [f"{k}{i}" for k, n in groups.items() for i in range(1, n + 1)]
-        self.assertEqual(re.findall(r"^\| ([A-Z]+\d+) \|", text, re.M), codes)
-        book = read("references/buku.md")
-        self.assertEqual(list(map(int, re.findall(r"^\| (\d+) \|", book, re.M))),
-                         list(range(33)))
+        for heading, pattern, expected, width in [
+            ("35 Perintah Khusus", r"^\| [A-Z]+\d+ \|", codes, 5),
+            ("Buku dan artikel turunan", r"^\| \d+ \|", list(map(str, range(33))), 3),
+        ]:
+            rows = [cells(row) for row in section(heading).splitlines() if re.match(pattern, row)]
+            self.assertEqual([row[0] for row in rows], expected)
+            for row in rows:
+                self.assertEqual(len(row), width)
+                self.assertTrue(all(row), row)
 
     def test_rujukan_dan_tabel(self):
-        paths = [ROOT / "SKILL.md", HERE / "README.md"]
-        paths += list((ROOT / "references").glob("*.md")) + list((ROOT / "assets").glob("*.md"))
-        for path in paths:
+        for path in [ROOT / "SKILL.md", HERE / "README.md"]:
             text = path.read_text(encoding="utf-8")
             width = None
             for line in text.splitlines():
@@ -54,27 +79,48 @@ class Paket(unittest.TestCase):
                 else:
                     width = None
             for dest in re.findall(r"\]\(([^)]+)\)", text):
-                if dest.startswith(("https://", "#")):
+                if dest.startswith("https://"):
                     continue
-                base = ROOT if path.name == "README.md" else path.parent
-                target = (base / dest.split("#")[0]).resolve()
-                self.assertTrue(target.is_file() and ROOT in target.parents, (path, dest))
+                name, sep, fragment = dest.partition("#")
+                target = (ROOT / name).resolve() if name else path.resolve()
+                if name:
+                    self.assertTrue(target.is_file() and ROOT in target.parents, (path, dest))
+                if sep:
+                    ids = heading_ids(target.read_text(encoding="utf-8"))
+                    self.assertEqual(ids.count(fragment), 1, (path, dest))
 
     def test_pintu_masuk(self):
         skill = read("SKILL.md")
         self.assertTrue(skill.startswith("---\nname: artikel-seo-geo-aeo\n"))
         self.assertIn("$artikel-seo-geo-aeo", read("agents/openai.yaml"))
-        for path in (ROOT / "references").glob("*.md"):
-            self.assertIn("references/" + path.name, skill)
         self.assertNotIn("TODO", skill)
+        self.assertNotRegex(skill, r"references/|assets/(?:brief\.md|sumber\.csv)")
+        self.assertNotRegex(skill, r"\]\((?!https://|#)")
+        menu = section("Cara memanggil")
+        for command in [
+            "MENU", "DAFTAR COMMAND", "MASTER PROMPT LENGKAP", "PANDUAN HUMANISASI",
+            "35 PERINTAH KHUSUS", "DAFTAR SUMBER", "DAFTAR PROMPT", "TEMPLATE BRIEF",
+            "ARTIKEL", "ARTIKEL SAJA", "LENGKAP", "RISET", "BRIEF", "AUDIT", "REFRESH",
+            "HUMANISASI", "PROOFREAD", "EDIT TERBATAS", "BILINGUAL", "KALENDER",
+            "ANTREAN", "JALANKAN ID", "FILE", "PROMPT",
+        ]:
+            self.assertIn(f"`{command}`", menu)
+        self.assertIn("R4 → I1 → C2 → O1", menu)
 
     def test_daftar_sumber(self):
-        rows = list(csv.reader(read("assets/sumber.csv").splitlines()))
+        data = section("Daftar Sumber")
+        csv_blocks = re.findall(r"^```csv\n(.*?)\n```$", data, re.M | re.S)
+        self.assertEqual(len(csv_blocks), 1)
+        rows = list(csv.reader(csv_blocks[0].splitlines(), strict=True))
         self.assertEqual(rows[0], "proyek topik bahasa wilayah jenis penerbit url_publik ruang_lingkup tanggal_berlaku tanggal_cek status catatan_publik".split())
         for row in rows[1:]:
             self.assertEqual(len(row), len(rows[0]))
             self.assertIn(row[10], ("aktif", "tinjau", "arsip"))
             self.assertTrue(row[6].startswith("https://"))
+        editorial = data.split("### Rujukan editorial\n", 1)[1]
+        urls = re.findall(r"\]\((https://[^)]+)\)", editorial)
+        self.assertGreaterEqual(len(set(urls)), 19)
+        self.assertEqual(len(urls), len(set(urls)))
 
 
 class Artikel(unittest.TestCase):
